@@ -4,23 +4,23 @@ year: 2023
 repo: ethz-asl__dynablox
 url: https://github.com/ethz-asl/dynablox
 commit: 44a1537
-paper: Dynablox: Real-Time Detection of Diverse Dynamic Objects in Complex Environments
+paper: "Dynablox: Real-Time Detection of Diverse Dynamic Objects in Complex Environments"
 languages: C++, Python
 ros: ROS 1 Noetic
 upstream_docker: Dockerfile broken (only clones deps, never builds the workspace; its recursive vcs import of catkin_grpc pulls the full grpc history + submodules and had not finished after 55 min, cancelled)
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo.rosinstall, docker/demo/run_demo.bash, docker/fetch_doals_sequence.sh
 base_image: osrf/ros:noetic-desktop-full
-gpu_required: no
+gpu_required: "no"
 data: downloaded DOALS hauptgebaeude/sequence_1 + shopville/sequence_1 from ETH Research Collection (range-extracted from scene zips, 3.1 + 2.9 GB download, 6.8 + 6.7 GB bags)
 demo: rosbag play of DOALS sequences through lidar_undistortion + Dynablox motion_detector with evaluation (10 annotated frames each), then the repo's evaluate_data.py + point-level metrics + timings
 run_command: docker build -f docker/Dockerfile.demo -t osrr/ethz-asl__dynablox:demo . && docker/fetch_doals_sequence.sh ~/data/DOALS hauptgebaeude 1 && docker run --rm --name osrr_dynablox -e ROS_DOMAIN_ID=262 -v ~/data/DOALS:/data/DOALS:ro -v ~/dynablox_output:/output osrr/ethz-asl__dynablox:demo
 result: success
-result_detail: DOALS HG seq1 object IoU/P/R 89.3/99.4/89.7 % (README 89.8/99.3/90.3), point IoU 85.2 %; Shopville seq1 object IoU 86.4 %, point IoU 82.1 % (paper 20 m: HG 86.0, Shopville 87.8); detection 63.8 +- 10.0 ms/frame CPU at load ~17-26 (paper 58.1 +- 1.9 ms); RESULT: PASS
+result_detail: "DOALS HG seq1 object IoU/P/R 89.3/99.4/89.7 % (README 89.8/99.3/90.3), point IoU 85.2 %; Shopville seq1 object IoU 86.4 %, point IoU 82.1 % (paper 20 m: HG 86.0, Shopville 87.8); detection 63.8 +- 10.0 ms/frame CPU at load ~17-26 (paper 58.1 +- 1.9 ms); RESULT: PASS"
 fixes: DOALS host robotics.ethz.ch dead -> ETH Research Collection, single-sequence range extraction script; own Dockerfile without catkin_grpc/numpy_eigen; ouster-ros pinned to v0.10.0; spdlog pinned v1.11.0; USER env var unset in container breaks launch-file defaults -> export USER
 image_size: 6.1 GB
 build_minutes: 11
 work_minutes: 80
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
