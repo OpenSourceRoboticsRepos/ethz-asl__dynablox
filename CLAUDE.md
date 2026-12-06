@@ -68,3 +68,10 @@ docker run --rm --name osrr_dynablox -e ROS_DOMAIN_ID=262 -v ~/data/DOALS:/data/
 ```
 
 CPU only; no GPU code in this repository.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/ethz-asl__dynablox:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/ethz-asl__dynablox:demo osrr/ethz-asl__dynablox:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
