@@ -134,7 +134,8 @@ Space" / Occupancy baselines are not released as runnable code in this repositor
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2023/repos/ethz-asl__dynablox
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ethz-asl__dynablox.git
+cd ethz-asl__dynablox
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/ethz-asl__dynablox:demo .
 docker/fetch_doals_sequence.sh ~/data/DOALS hauptgebaeude 1     # 3.1 GB download -> 6.8 GB bag
 docker/fetch_doals_sequence.sh ~/data/DOALS shopville 1         # 2.9 GB download -> 6.7 GB bag
